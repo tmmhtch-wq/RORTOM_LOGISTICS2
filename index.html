@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rortom Logistics — Home</title>
+  <meta name="description" content="Rortom Logistics — A relaxed, community-focused ETS2 VTC.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #020817;
+      --bg-gradient: linear-gradient(145deg, #0a1d3a, #07162e);
+      --yellow: #ffcc00;
+      --blue: #1e3a8a;
+      --light: #fff;
+      --muted: #a0aec0;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --border-glow: 0 0 10px rgba(255, 204, 0, 0.4);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body { margin:0; background: var(--bg-gradient); color: var(--light); overflow-x:hidden; animation: fadeIn 1s ease-in; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:20px 60px; background: rgba(0,0,0,0.2); backdrop-filter: blur(10px); position:sticky; top:0; z-index:1000;}
+    .logo { display:flex; align-items:center; gap:12px; font-weight:700; font-size:20px; color:var(--yellow); }
+    nav a { color: var(--light); margin-left:24px; text-decoration:none; font-weight:600; position:relative; transition:color 0.3s ease;}
+    nav a::after { content:''; position:absolute; bottom:-4px; left:0; width:0%; height:2px; background: var(--yellow); transition:width .3s ease; }
+    nav a:hover::after { width:100%; }
+
+    .cta { background: linear-gradient(90deg,var(--yellow),#ffd633); color:#000; padding:10px 18px; border-radius:8px; font-weight:700; border:none; cursor:pointer; box-shadow:var(--border-glow); transition: transform 0.2s ease, box-shadow 0.2s ease;}
+    .cta:hover { transform:scale(1.05); box-shadow: 0 0 20px rgba(255,204,0,0.6); }
+
+    /* Hero Section */
+    .hero { display:flex; justify-content:space-between; align-items:center; padding:100px 60px; min-height:90vh; position:relative; overflow:hidden;}
+    .hero::before { content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:80%; height:4px; background:linear-gradient(90deg,transparent,var(--yellow),transparent); animation: roadLine 3s linear infinite;}
+    @keyframes roadLine { 0%{background-position:0 0;} 100%{background-position:200% 0;} }
+    .hero-text { max-width:600px;}
+    .hero-text h1 { font-size:52px; font-weight:800; line-height:1.1; background: linear-gradient(90deg,var(--yellow),#ffe259); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
+    .hero-text p { color: var(--muted); margin:20px 0 30px; font-size:18px;}
+    .buttons { display:flex; gap:16px; }
+    .secondary { background:transparent; border:1px solid var(--yellow); color: var(--yellow); border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer; transition:all 0.3s ease;}
+    .secondary:hover { background: var(--yellow); color:#000; }
+
+    .truck-illustration { width:600px; filter: drop-shadow(0 0 10px var(--yellow)); animation: glow 4s ease-in-out infinite alternate, float 6s ease-in-out infinite;}
+    @keyframes glow { from{filter:drop-shadow(0 0 5px var(--yellow));} to{filter:drop-shadow(0 0 20px var(--yellow));} }
+    @keyframes float { 0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);} }
+
+    /* Apply Sections */
+    .apply-section { padding:100px 60px; text-align:center; }
+    .apply-section h2 { font-size:40px; font-weight:800; color:var(--yellow); margin-bottom:40px;}
+    .apply-grid { display:flex; justify-content:center; flex-wrap:wrap; gap:40px; }
+    .apply-card { background:var(--card-bg); border-radius:16px; padding:40px; max-width:450px; box-shadow:var(--border-glow); transition:transform .3s ease, box-shadow .3s ease; }
+    .apply-card:hover { transform:translateY(-8px); box-shadow:0 0 20px rgba(255,204,0,.5);}
+    .apply-card h3 { color:var(--yellow); font-size:24px; margin-bottom:20px; }
+    .apply-card p { color:var(--muted); font-size:15px; margin-bottom:25px;}
+    .apply-card button { background:var(--yellow); border:none; border-radius:8px; padding:12px 18px; font-weight:700; cursor:pointer; color:#000;}
+
+    /* TEAM */
+    .team { text-align:center; padding:120px 60px; }
+    .team h1 { color:var(--yellow); font-size:2.6rem; margin-bottom:10px; }
+    .team p { color:#ddd; font-size:1.1rem; margin-bottom:50px; }
+    .team-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:35px; justify-items:center; }
+    .team-card { background:rgba(255,255,255,0.05); border-radius:20px; padding:25px; max-width:300px; box-shadow:0 0 15px rgba(255,204,0,0.25); transition:transform 0.3s, box-shadow 0.3s; }
+    .team-card:hover { transform:translateY(-7px); box-shadow:0 0 25px rgba(255,204,0,0.5); }
+    .team-card img { width:100%; border-radius:15px; height:220px; object-fit:cover; }
+    .team-card h3 { margin-top:15px; color:var(--yellow); font-size:1.2rem; }
+    .team-card p { color:#ccc; font-size:0.95rem; margin-top:5px; }
+
+    /* PARTNERS */
+    .partners { text-align:center; padding:120px 60px; }
+    .partners h1 { color:var(--yellow); font-size:2.6rem; margin-bottom:10px; }
+    .partners p { color:#ddd; font-size:1.1rem; margin-bottom:50px; }
+    .partner-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:40px; }
+    .partner-card { background:rgba(255,255,255,0.05); border-radius:20px; padding:25px; width:200px; text-align:center; box-shadow:0 0 15px rgba(255,204,0,0.2); transition:transform 0.3s, box-shadow 0.3s; }
+    .partner-card:hover { transform:translateY(-7px); box-shadow:0 0 25px rgba(255,204,0,0.4); }
+    .partner-card img { width:100%; height:100px; object-fit:contain; filter:brightness(0.9); }
+    .partner-card p { margin-top:10px; font-weight:600; color:#fff; font-size:1rem; }
+
+    footer { text-align:center; padding:40px; border-top:1px solid rgba(255,255,255,0.1); color:var(--muted); font-size:14px; }
+
+    @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+    @media (max-width:900px){ .hero{flex-direction:column; text-align:center;} .truck-illustration{width:400px;margin-top:40px;} }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><img src="ChatGPT Image Sep 6, 2025, 05_16_22 PM.png" alt="Rortom Logo" width="40"> Rortom Logistics</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#apply">Apply</a>
+    <a href="#team">Team</a>
+    <a href="#partners">Partners</a>
+  
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Delivering success, mile after mile</h1>
+    <p>Welcome to Rortom Logistics — a relaxed, community-focused ETS2 VTC.</p>
+    <div class="buttons">
+      <button class="cta" onclick="window.open('https://truckersmp.com/vtc/82807','_blank')">Apply Now</button>
+      <button class="secondary" onclick="window.open('https://discord.gg/pVpNUE7F2b','_blank')">Join Discord</button>
+    </div>
+  </div>
+  <img src="ChatGPT Image Oct 11, 2025, 09_36_46 PM.png" alt="Truck" class="truck-illustration">
+</section>
+
+<!-- Apply Section -->
+<section id="apply" class="apply-section">
+  <h2>Join Rortom Logistics</h2>
+  <div class="apply-grid">
+    <div class="apply-card">
+      <h3>Apply as Driver</h3>
+      <p>Join our fleet and represent Rortom Logistics on the road. No experience required — just passion for driving!</p>
+      <button onclick="window.open('https://truckersmp.com/vtc/82807','_blank')">Apply Now</button>
+    </div>
+    <div class="apply-card">
+      <h3>Apply as Staff</h3>
+      <p>Help manage our operations and community. Apply to join the Rortom Staff Team via Discord.</p>
+      <button onclick="window.open('https://discord.gg/pVpNUE7F2b','_blank')">Apply on Discord</button>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="team">
+  <h1>Meet the Team</h1>
+  <p>Our dedicated staff ensure smooth operations and community engagement across Europe.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <img src="Dr house.jpg" alt="ThatGuy">
+      <h3>ThatGuy</h3>
+      <p>Founder & VTC Owner</p>
+    </div>
+    <div class="team-card">
+      <img src="ChatGPT Image Oct 12, 2025, 10_13_34 AM.png" alt="trebor_oror">
+      <h3>trebor_oror.</h3>
+      <p>Co-owner</p>
+    </div>
+    <div class="team-card">
+      <img src="ChatGPT Image Oct 12, 2025, 10_18_35 AM.png" alt="gabbi">
+      <h3>gabbi</h3>
+      <p>Developer</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section id="partners" class="partners">
+  <h1>Our Partners</h1>
+  <p>We proudly collaborate with organizations that share our passion for logistics and excellence. Your VTC could be here!
+  </p>
+  <div class="partner-grid">
+    <div class="partner-card">
+      <img src="Screenshot_2025-09-30_151644-Picsart-BackgroundRemover.png" alt="[SL] Logistics">
+      <p>[SL] Logistics</p>
+    </div>
+    <div class="partner-card">
+      <img src="ChatGPT Image Oct 12, 2025, 10_18_35 AM.png" alt="C">
+      <p>Empty</p>
+    </div>
+    <div class="partner-card">
+      <img src="ChatGPT Image Oct 12, 2025, 10_18_35 AM.png" alt="Volvo">
+      <p>Empty</p>
+    </div>
+  </div>
+
+<footer>© <span id="year"></span> Rortom Logistics — Built for convoy lovers.</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
